@@ -2,9 +2,14 @@ import mongoose from "mongoose";
 
 
 const OrderSchema = new mongoose.Schema({
+    user:{
+        type:String,
+        ref:"User",
+        required:true
+    },
     items:[
         {
-            menuitems:{
+            menuitem:{
                 type:mongoose.Schema.Types.ObjectId,
                 ref:"Menuitems",
                 required:true
@@ -20,15 +25,15 @@ const OrderSchema = new mongoose.Schema({
         type:Number,
         required:true
     },
-    customername:{
+    name:{
         type:String,
         required:true
     },
-   customeremail:{
+   email:{
      type:String,
      required:true
    },
-   customerphone:{
+   phone:{
       type:String,
      required:true
    },
